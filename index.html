@@ -17,6 +17,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
         body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
         
+        /* هدر و منو */
         header {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center;
@@ -26,57 +27,103 @@
         nav { display: flex; gap: 8px; flex-wrap: wrap; }
         .nav-btn { background: rgba(255,255,255,0.15); border: none; color: white; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; transition: 0.3s; }
         .nav-btn:hover, .nav-btn.active { background: white; color: var(--primary); font-weight: bold; }
-        .cart-btn { background: var(--accent); color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 6px; }
+        .cart-btn { background: var(--accent); color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 6px; transition: transform 0.2s; }
+        .cart-btn:hover { transform: scale(1.05); }
         .badge { background: white; color: var(--accent); padding: 2px 7px; border-radius: 50%; font-size: 0.75rem; }
 
+        /* مدیریت صفحات */
         .page-section { display: none; animation: fadeIn 0.4s ease; }
         .page-section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* بنر اصلی */
         .hero {
             background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(74, 105, 189, 0.85)), url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1200&q=80') center/cover;
             color: white; padding: 80px 5%; text-align: center; border-radius: 0 0 25px 25px;
         }
         .hero h1 { font-size: 2.3rem; margin-bottom: 15px; }
         .hero p { font-size: 1.1rem; max-width: 650px; margin: 0 auto 30px; opacity: 0.95; }
-        .cta-btn { background: var(--accent); color: white; border: none; padding: 14px 35px; border-radius: 10px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+        .cta-btn { background: var(--accent); color: white; border: none; padding: 14px 35px; border-radius: 10px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .cta-btn:hover { background: #c23616; }
+
+        /* ویژگی‌ها */
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 1200px; margin: -30px auto 40px; padding: 0 5%; }
+        .feature-box { background: white; padding: 25px; border-radius: 15px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.06); }
+        .feature-box h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.1rem; }
 
         .container { max-width: 1200px; margin: 40px auto; padding: 0 5%; }
         .section-title { text-align: center; font-size: 1.8rem; margin-bottom: 30px; color: var(--primary); }
 
+        /* تخفیف ویژه و تایمر */
+        .flash-sale-banner {
+            background: linear-gradient(135deg, #e84118, #c23616); color: white; padding: 25px; border-radius: 15px;
+            margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+            box-shadow: 0 6px 20px rgba(232, 65, 24, 0.25);
+        }
+        .timer-box { display: flex; gap: 10px; font-weight: bold; font-size: 1.1rem; }
+        .time-badge { background: rgba(0,0,0,0.2); padding: 6px 12px; border-radius: 8px; }
+
+        /* فیلتر و جستجو */
         .filter-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; background: white; padding: 15px 20px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
         .cat-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
         .cat-btn { background: #f1f2f6; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; transition: 0.3s; }
         .cat-btn.active, .cat-btn:hover { background: var(--secondary); color: white; }
         .search-input { padding: 9px 15px; border: 1px solid #dcdde1; border-radius: 8px; width: 250px; outline: none; }
 
+        /* کارت محصولات */
         .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
         .product-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s; display: flex; flex-direction: column; justify-content: space-between; position: relative; cursor: pointer; }
         .product-card:hover { transform: translateY(-6px); }
         .cat-tag { position: absolute; top: 12px; right: 12px; background: rgba(44, 62, 80, 0.85); color: white; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; z-index: 10; }
-        .product-img { width: 100%; height: 270px; background-color: #dfe4ea; display: flex; align-items: center; justify-content: center; color: #57606f; font-weight: bold; }
+        .wishlist-btn { position: absolute; top: 12px; left: 12px; background: white; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); z-index: 10; transition: transform 0.2s; }
+        .wishlist-btn:hover { transform: scale(1.1); }
+        .product-img { width: 100%; height: 270px; background-color: #dfe4ea; display: flex; align-items: center; justify-content: center; color: #57606f; font-weight: bold; object-fit: cover; }
         .product-info { padding: 20px; }
         .product-title { font-size: 1.15rem; font-weight: bold; margin-bottom: 6px; }
         .product-desc { font-size: 0.85rem; color: #747d8c; margin-bottom: 12px; }
-        .product-price { font-size: 1.15rem; font-weight: bold; color: var(--success); margin-bottom: 15px; }
-        .btn-detail { width: 100%; background: var(--primary); color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold; text-align: center; }
+        .price-box { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .product-price { font-size: 1.15rem; font-weight: bold; color: var(--success); }
+        .old-price { font-size: 0.9rem; color: #b2bec3; text-decoration: line-through; }
+        .btn-detail { width: 100%; background: var(--primary); color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        .btn-detail:hover { background: var(--secondary); }
 
-        /* صفحه جزئیات کالا (مشابه دیجی‌کالا) */
+        /* صفحه جزئیات اختصاصی کالا */
         .product-detail-container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; }
         @media (max-width: 768px) { .product-detail-container { grid-template-columns: 1fr; } }
-        .detail-img-box { background: #f1f2f6; height: 350px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #57606f; font-weight: bold; }
-        .detail-title { font-size: 1.5rem; font-weight: bold; color: var(--primary); margin-bottom: 15px; }
-        .detail-price { font-size: 1.4rem; font-weight: bold; color: var(--success); margin: 20px 0; }
-        .spec-box { background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0; font-size: 0.9rem; }
+        .detail-img-box { background: #f1f2f6; height: 380px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #57606f; font-weight: bold; overflow: hidden; }
+        .detail-img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .detail-title { font-size: 1.6rem; font-weight: bold; color: var(--primary); margin-bottom: 12px; }
+        .spec-box { background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0; font-size: 0.9rem; border-right: 4px solid var(--secondary); }
         .spec-box p { margin-bottom: 6px; color: #57606f; }
+        .selectors-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0; }
 
         /* بخش نظرات اختصاصی کالا */
         .reviews-section { margin-top: 40px; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
         .review-item { border-bottom: 1px solid #eee; padding: 15px 0; }
+        .stars { color: #f39c12; font-size: 0.9rem; margin-bottom: 4px; }
         .review-form { margin-top: 25px; background: #f8f9fa; padding: 20px; border-radius: 10px; }
-        .select-group { margin: 15px 0; }
+        .select-group { margin: 12px 0; }
         .select-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; }
         .select-group select, .select-group input, .select-group textarea { width: 100%; padding: 10px; border: 1px solid #dcdde1; border-radius: 8px; outline: none; }
+
+        /* سوالات متداول (FAQ) */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item { background: white; margin-bottom: 12px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .faq-question { padding: 16px 20px; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: white; border: none; width: 100%; text-align: right; font-size: 1rem; }
+        .faq-answer { padding: 0 20px 16px; color: #57606f; font-size: 0.9rem; display: none; }
+        .faq-item.active .faq-answer { display: block; }
+
+        /* جدول راهنمای سایز */
+        .size-table-wrapper { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: center; margin-top: 15px; }
+        th, td { padding: 14px; border-bottom: 1px solid #f1f2f6; }
+        th { background: var(--primary); color: white; }
+
+        /* درباره ما و تماس */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .info-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .social-links { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+        .social-btn { padding: 10px 18px; border-radius: 8px; text-decoration: none; color: white; font-size: 0.9rem; font-weight: bold; }
 
         /* مودال سبد خرید */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: center; padding: 20px; }
@@ -85,6 +132,15 @@
         .close-modal { position: absolute; top: 15px; left: 15px; background: #f1f2f6; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: bold; }
         .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 12px 0; }
         .remove-item { color: var(--accent); background: none; border: none; cursor: pointer; font-weight: bold; }
+
+        /* دکمه شناور واتساپ */
+        .floating-wa {
+            position: fixed; bottom: 25px; left: 25px; background: #25D366; color: white;
+            padding: 12px 20px; border-radius: 50px; text-decoration: none; font-weight: bold;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); z-index: 1500; display: flex; align-items: center; gap: 8px;
+            transition: transform 0.2s;
+        }
+        .floating-wa:hover { transform: scale(1.05); }
 
         footer { background: var(--primary); color: white; text-align: center; padding: 30px 5%; margin-top: 60px; }
     </style>
@@ -96,7 +152,10 @@
         <div class="logo" onclick="switchPage('home')">👗 تولیدی پوشاک بیستون</div>
         <nav>
             <button class="nav-btn active" onclick="switchPage('home', this)">صفحه اصلی</button>
-            <button class="nav-btn" onclick="switchPage('shop', this)">فروشگاه</button>
+            <button class="nav-btn" onclick="switchPage('shop', this)">فروشگاه و محصولات</button>
+            <button class="nav-btn" onclick="switchPage('size-guide', this)">راهنمای سایز</button>
+            <button class="nav-btn" onclick="switchPage('faq', this)">سوالات متداول</button>
+            <button class="nav-btn" onclick="switchPage('contact', this)">درباره ما و تماس</button>
         </nav>
         <button class="cart-btn" onclick="openCart()">
             🛒 سبد خرید <span class="badge" id="cart-count">0</span>
@@ -107,81 +166,219 @@
     <section id="home" class="page-section active">
         <div class="hero">
             <h1>تولید و پخش مستقیم پوشاک زنانه در ساوه</h1>
-            <p>خرید مستقیم از تولیدی بدون واسطه با تضمین کیفیت دوخت و پارچه</p>
-            <button class="cta-btn" onclick="switchPage('shop')">مشاهده محصولات</button>
+            <p>خرید مستقیم از تولیدی بدون واسطه | جدیدترین کالکشن مانتو، شلوار و ست‌های مجلسی و روزمره با تضمین کیفیت دوخت و پارچه</p>
+            <button class="cta-btn" onclick="switchPage('shop')">مشاهده تمام محصولات</button>
         </div>
+
+        <div class="features">
+            <div class="feature-box">
+                <h3>🏷️ قیمت مستقیم تولیدی</h3>
+                <p style="font-size: 0.9rem; color: #57606f;">حذف واسطه‌ها و خرید با مناسب‌ترین قیمت در ساوه و سراسر کشور</p>
+            </div>
+            <div class="feature-box">
+                <h3>🧵 تضمین دوخت و پارچه</h3>
+                <p style="font-size: 0.9rem; color: #57606f;">استفاده از پارچه‌های درجه یک بدون آبرفت و رنگ‌دهی</p>
+            </div>
+            <div class="feature-box">
+                <h3>🚚 ارسال سریع</h3>
+                <p style="font-size: 0.9rem; color: #57606f;">تحویل فوری با پیک در شهر ساوه و پست پیشتاز به تمام ایران</p>
+            </div>
+            <div class="feature-box">
+                <h3>🔄 امکان تعویض سایز</h3>
+                <p style="font-size: 0.9rem; color: #57606f;">ضمانت تعویض سایز در صورت عدم تطابق با جدول سایزبندی</p>
+            </div>
+        </div>
+
         <div class="container">
-            <h2 class="section-title">پرفروش‌ترین محصولات</h2>
+            <!-- بنر حراج ویژه با تایمر -->
+            <div class="flash-sale-banner">
+                <div>
+                    <h2 style="font-size: 1.6rem; margin-bottom: 5px;">🔥 حراج فصل تولیدی بیستون</h2>
+                    <p style="font-size: 0.95rem; opacity: 0.9;">تخفیف‌های استثنایی روی مدل‌های منتخب به مدت محدود!</p>
+                </div>
+                <div class="timer-box">
+                    <div class="time-badge" id="hours">12</div>:
+                    <div class="time-badge" id="minutes">45</div>:
+                    <div class="time-badge" id="seconds">30</div>
+                </div>
+            </div>
+
+            <h2 class="section-title">پرفروش‌ترین‌های هفته</h2>
             <div class="products-grid" id="featured-products"></div>
         </div>
     </section>
 
-    <!-- صفحه ۲: فروشگاه -->
+    <!-- صفحه ۲: فروشگاه کامل -->
     <section id="shop" class="page-section">
         <div class="container">
-            <h2 class="section-title">کالکشن کامل پوشاک</h2>
+            <h2 class="section-title">کالکشن کامل پوشاک بیستون</h2>
+            
             <div class="filter-bar">
                 <div class="cat-buttons">
-                    <button class="cat-btn active" onclick="filterProducts('all', this)">همه</button>
+                    <button class="cat-btn active" onclick="filterProducts('all', this)">همه محصولات</button>
                     <button class="cat-btn" onclick="filterProducts('مانتو', this)">مانتو</button>
                     <button class="cat-btn" onclick="filterProducts('شلوار', this)">شلوار</button>
-                    <button class="cat-btn" onclick="filterProducts('ست', this)">ست</button>
+                    <button class="cat-btn" onclick="filterProducts('ست', this)">ست و شومیز</button>
+                    <button class="cat-btn" onclick="filterWishlist(this)">❤️ علاقه‌مندی‌ها</button>
                 </div>
-                <input type="text" class="search-input" id="search-box" placeholder="جستجوی لباس..." onkeyup="searchProducts()">
+                <input type="text" class="search-input" id="search-box" placeholder="جستجوی نام لباس..." onkeyup="searchProducts()">
             </div>
+
             <div class="products-grid" id="all-products"></div>
         </div>
     </section>
 
-    <!-- صفحه ۳: صفحه جزئیات کالا (مشابه دیجی‌کالا) -->
+    <!-- صفحه ۳: صفحه جزئیات اختصاصی کالا + نظرات همان کالا -->
     <section id="product-detail" class="page-section">
         <div class="container">
-            <button class="cat-btn" onclick="switchPage('shop')" style="margin-bottom: 20px;">← بازگشت به فروشگاه</button>
+            <button class="cat-btn" onclick="switchPage('shop')" style="margin-bottom: 20px; font-weight: bold;">← بازگشت به فروشگاه</button>
+            
             <div class="product-detail-container">
                 <div class="detail-img-box" id="detail-img">عکس کالا</div>
                 <div>
-                    <h2 class="detail-title" id="detail-title">نام محصول</h2>
-                    <p style="color: #747d8c;" id="detail-desc">توضیحات کامل محصول...</p>
-                    <div class="spec-box">
-                        <p><strong>🧵 جنس پارچه:</strong> کرپ مازراتی درجه یک</p>
-                        <p><strong>📏 سایزبندی:</strong> ۳۸ تا ۴۴ (فری سایز)</p>
-                        <p><strong>🎨 رنگ‌بندی:</strong> مشکی، کرم، سرمه‌ای</p>
-                        <p><strong>🏷️ تولیدکننده:</strong> تولیدی پوشاک بیستون (ساوه)</p>
-                    </div>
-                    <div class="detail-price" id="detail-price">۰ تومان</div>
+                    <span id="detail-category" style="background: var(--secondary); color: white; padding: 3px 10px; border-radius: 6px; font-size: 0.8rem;">دسته‌بندی</span>
+                    <h2 class="detail-title" id="detail-title" style="margin-top: 10px;">نام محصول</h2>
+                    <p style="color: #747d8c; font-size: 0.95rem;" id="detail-desc">توضیحات کامل محصول...</p>
                     
-                    <div class="select-group">
-                        <label>انتخاب سایز:</label>
-                        <select id="selected-size">
-                            <option value="۳۸">سایز ۳۸ (M)</option>
-                            <option value="۴۰">سایز ۴۰ (L)</option>
-                            <option value="۴۲">سایز ۴۲ (XL)</option>
-                            <option value="۴۴">سایز ۴۴ (2XL)</option>
-                        </select>
+                    <div class="spec-box" id="detail-specs">
+                        <!-- مشخصات فنی هر کالا به صورت داینامیک پر می‌شود -->
                     </div>
 
-                    <button class="cta-btn" style="width: 100%; margin-top: 15px;" onclick="addToCartFromDetail()">افزودن به سبد خرید</button>
+                    <div class="price-box" style="margin: 20px 0;">
+                        <span class="product-price" style="font-size: 1.5rem;" id="detail-price">۰ تومان</span>
+                        <span class="old-price" style="font-size: 1.1rem;" id="detail-old-price"></span>
+                    </div>
+                    
+                    <div class="selectors-row">
+                        <div class="select-group">
+                            <label>انتخاب سایز:</label>
+                            <select id="selected-size">
+                                <option value="۳۸">سایز ۳۸ (M)</option>
+                                <option value="۴۰">سایز ۴۰ (L)</option>
+                                <option value="۴۲">سایز ۴۲ (XL)</option>
+                                <option value="۴۴">سایز ۴۴ (2XL)</option>
+                                <option value="فری سایز">فری سایز</option>
+                            </select>
+                        </div>
+                        <div class="select-group">
+                            <label>انتخاب رنگ:</label>
+                            <select id="selected-color">
+                                <option value="مشکی">مشکی</option>
+                                <option value="کرم">کرم</option>
+                                <option value="سبز یشمی">سبز یشمی</option>
+                                <option value="سرمه‌ای">سرمه‌ای</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button class="cta-btn" style="flex: 3;" onclick="addToCartFromDetail()">🛒 افزودن به سبد خرید</button>
+                        <button class="cat-btn" style="flex: 1; font-weight: bold;" onclick="switchPage('size-guide')">📏 جدول سایز</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- بخش نظرات اختصاصی این کالا -->
+            <!-- بخش نظرات اختصاصی همین کالا -->
             <div class="reviews-section">
-                <h3 style="color: var(--primary); margin-bottom: 15px;">💬 نظرات کاربران درباره این کالا</h3>
-                <div id="product-reviews-list">
-                    <p style="color: #747d8c;">هنوز نظری برای این کالا ثبت نشده است. اولین نفر باشید!</p>
-                </div>
+                <h3 style="color: var(--primary); margin-bottom: 15px;">💬 نظرات خریداران درباره این کالا</h3>
+                <div id="product-reviews-list"></div>
 
                 <div class="review-form">
-                    <h4 style="margin-bottom: 10px;">ثبت نظر برای این محصول</h4>
-                    <div class="select-group">
-                        <label>نام شما:</label>
-                        <input type="text" id="reviewer-name" placeholder="مثلاً سارا">
+                    <h4 style="margin-bottom: 10px; color: var(--primary);">ثبت نظر جدید برای این محصول</h4>
+                    <div class="selectors-row">
+                        <div class="select-group">
+                            <label>نام شما:</label>
+                            <input type="text" id="reviewer-name" placeholder="مثلاً: سارا محمدی">
+                        </div>
+                        <div class="select-group">
+                            <label>امتیاز شما:</label>
+                            <select id="reviewer-stars">
+                                <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ (عالی)</option>
+                                <option value="⭐⭐⭐⭐">⭐⭐⭐⭐ (خوب)</option>
+                                <option value="⭐⭐⭐">⭐⭐⭐ (متوسط)</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="select-group">
-                        <label>نظر شما:</label>
-                        <textarea id="reviewer-text" rows="3" placeholder="از کیفیت دوخت و جنس بگویید..."></textarea>
+                        <label>متن نظر شما:</label>
+                        <textarea id="reviewer-text" rows="3" placeholder="تجربه خود را از کیفیت پارچه، دوخت و تنخور این لباس بنویسید..."></textarea>
                     </div>
                     <button class="cta-btn" onclick="submitProductReview()">ارسال نظر</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحه ۴: راهنمای سایزبندی -->
+    <section id="size-guide" class="page-section">
+        <div class="container">
+            <h2 class="section-title">جدول راهنمای انتخاب سایز</h2>
+            <div class="size-table-wrapper">
+                <p style="margin-bottom: 15px; color: #57606f;">برای انتخاب دقیق‌تر، اندازه‌های زیر را با یکی از لباس‌های راحت خود مقایسه کنید (اندازه‌ها به سانتی‌متر است):</p>
+                <table>
+                    <thead>
+                        <tr><th>سایز</th><th>دور سینه</th><th>دور کمر</th><th>دور باسن</th><th>قد آستین</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>۳۶ (S)</strong></td><td>۸۸ - ۹۲</td><td>۷۰ - ۷۴</td><td>۹۴ - ۹۸</td><td>۵۸</td></tr>
+                        <tr><td><strong>۳۸ (M)</strong></td><td>۹۲ - ۹۶</td><td>۷۴ - ۷۸</td><td>۹۸ - ۱۰۲</td><td>۵۹</td></tr>
+                        <tr><td><strong>۴۰ (L)</strong></td><td>۹۶ - ۱۰۰</td><td>۷۸ - ۸۲</td><td>۱۰۲ - ۱۰۶</td><td>۶۰</td></tr>
+                        <tr><td><strong>۴۲ (XL)</strong></td><td>۱۰۰ - ۱۰۴</td><td>۸۲ - ۸۶</td><td>۱۰۶ - ۱۱۰</td><td>۶۰</td></tr>
+                        <tr><td><strong>۴۴ (2XL)</strong></td><td>۱۰۴ - ۱۰۸</td><td>۸۶ - ۹۰</td><td>۱۱۰ - ۱۱۴</td><td>۶۱</td></tr>
+                        <tr><td><strong>۴۶ (3XL)</strong></td><td>۱۰۸ - ۱۱۲</td><td>۹۰ - ۹۴</td><td>۱۱۴ - ۱۱۸</td><td>۶۱</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحه ۵: سوالات متداول -->
+    <section id="faq" class="page-section">
+        <div class="container">
+            <h2 class="section-title">سوالات متداول (FAQ)</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">چطور می‌توانم به صورت عمده برای مغازه خرید کنم؟ <span>▼</span></button>
+                    <div class="faq-answer">همکاران محترم می‌توانند جهت خرید عمده و اطلاع از قیمت‌های همکاری، از طریق دکمه واتساپ پایین صفحه با ما در ارتباط باشند تا کاتالوگ عمده ارسال شود.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">ارسال سفارش‌ها چقدر طول می‌کشد؟ <span>▼</span></button>
+                    <div class="faq-answer">برای شهر ساوه ارسال با پیک در همان روز انجام می‌شود و برای سایر شهرها از طریق پست پیشتاز طی ۲ الی ۴ روز کاری به دستتان می‌رسد.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">آیا امکان تعویض سایز وجود دارد؟ <span>▼</span></button>
+                    <div class="faq-answer">بله، در صورت عدم اندازه بودن سایز، تا ۴۸ ساعت پس از تحویل امکان تعویض سایز وجود دارد.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحه ۶: درباره ما و تماس -->
+    <section id="contact" class="page-section">
+        <div class="container">
+            <h2 class="section-title">درباره تولیدی بیستون و راه‌های ارتباطی</h2>
+            <div class="contact-grid">
+                <div class="info-card">
+                    <h3>داستان تولیدی بیستون</h3>
+                    <p style="margin-top: 15px; color: #57606f;">
+                        تولیدی پوشاک بیستون فعالیت خود را در شهر <strong>ساوه</strong> با هدف تولید پوشاک زنانه باکیفیت، خوش‌دوخت و متناسب با سلیقه بانوان ایرانی آغاز کرد. ما تمامی مراحل طراحی، برش و دوخت را با نظارت مستقیم انجام می‌دهیم تا محصولات بدون واسطه و با قیمتی منصفانه به دست مشتریان عزیز برسد.
+                    </p>
+                    <p style="margin-top: 10px; color: #57606f;">
+                        <strong>فروش عمده و تک:</strong> آماده همکاری با مغازه‌داران محترم در ساوه و سایر شهرها هستیم.
+                    </p>
+                </div>
+                <div class="info-card">
+                    <h3>اطلاعات تماس و آدرس حضوری</h3>
+                    <p style="margin-top: 15px; color: #57606f;">
+                        <strong>📍 آدرس:</strong> استان مرکزی، شهر ساوه<br><br>
+                        <strong>📞 تلفن تماس و سفارش:</strong> ۰۹۱۲۰۰۰۰۰۰۰<br><br>
+                        <strong>🕒 ساعت کاری:</strong> همه‌روزه از ۹ صبح الی ۱۳:۳۰ و ۱۶ الی ۲۱ شب
+                    </p>
+                    <div class="social-links">
+                        <a href="https://wa.me/989120000000" target="_blank" class="social-btn" style="background: #25D366;">واتساپ</a>
+                        <a href="#" target="_blank" class="social-btn" style="background: #E1306C;">اینستاگرام</a>
+                        <a href="#" target="_blank" class="social-btn" style="background: #e67e22;">کانال ایتا / روبیکا</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -193,62 +390,158 @@
             <button class="close-modal" onclick="closeModal('cart-modal')">✕</button>
             <h3 style="margin-bottom: 15px;">🛒 سبد خرید شما</h3>
             <div id="cart-items-container">
-                <p style="color: #747d8c; text-align: center;">سبد خرید خالی است.</p>
+                <p style="color: #747d8c; text-align: center;">سبد خرید شما خالی است.</p>
             </div>
-            <div id="cart-total" style="font-weight: bold; font-size: 1.1rem; margin: 15px 0;"></div>
+            <div id="cart-total" style="font-weight: bold; font-size: 1.1rem; margin: 15px 0; text-align: left;"></div>
+            
             <div class="select-group">
-                <label>نام و آدرس:</label>
-                <input type="text" id="customer-info" placeholder="مثلاً ساوه، خیابان طالقانی">
+                <label>نام و نام خانوادگی شما:</label>
+                <input type="text" id="customer-name" placeholder="مثلاً: سارا محمدی">
             </div>
-            <button class="cta-btn" style="width: 100%; background: #25D366;" onclick="sendWhatsAppOrder()">تکمیل خرید در واتساپ</button>
+            <div class="select-group">
+                <label>شهر و آدرس جهت ارسال:</label>
+                <input type="text" id="customer-address" placeholder="مثلاً: ساوه، خیابان...">
+            </div>
+
+            <button class="cta-btn" style="width: 100%; background: #25D366;" onclick="sendOrderWhatsApp()">
+                تکمیل خرید و ارسال فاکتور به واتساپ تولیدی
+            </button>
         </div>
     </div>
 
+    <!-- دکمه شناور واتساپ -->
+    <a href="https://wa.me/989120000000" target="_blank" class="floating-wa">
+        💬 مشاوره و سفارش عمده
+    </a>
+
     <footer>
-        <p>© تولیدی پوشاک بیستون (ساوه)</p>
+        <p>© تمامی حقوق متعلق به تولیدی پوشاک بیستون (ساوه) می‌باشد.</p>
     </footer>
 
     <script>
         const products = [
-            { id: 1, title: "مانتو کتی مجلسی مدل بیستون", category: "مانتو", price: 680000, desc: "جنس کرپ مازراتی درجه یک، لایی‌کشی شده، مناسب مجالس." },
-            { id: 2, title: "شلوار بگ پارچه‌ای", category: "شلوار", price: 450000, desc: "پارچه مازراتی اعلا، بدون آبرفت و چروک، قد ۱۰۵ سانت." },
-            { id: 3, title: "ست شومیز و شلوار لنین", category: "ست", price: 790000, desc: "پارچه لنین نچرال خنک و سبک، بسیار شیک و بهاره." },
-            { id: 4, title: "مانتو عبایی مزونی", category: "مانتو", price: 850000, desc: "جنس کرپ حریر الیزه ریزش‌دار، خرج‌کار گیپور." }
+            {
+                id: 1,
+                title: "مانتو کتی مجلسی مدل بیستون",
+                category: "مانتو",
+                price: 680000,
+                oldPrice: 850000,
+                desc: "جنس کرپ مازراتی درجه یک، لایی‌کشی شده، قد کار ۸۰ سانتی‌متر، مناسب مجالس و استفاده رسمی.",
+                specs: { fabric: "کرپ مازراتی درجه یک", length: "۸۰ سانتی‌متر", season: "چهارفصل" },
+                img: ""
+            },
+            {
+                id: 2,
+                title: "شلوار بگ پارچه‌ای",
+                category: "شلوار",
+                price: 450000,
+                oldPrice: 550000,
+                desc: "پارچه مازراتی اعلا، بدون آبرفت و چروک، قد ۱۰۵ سانتی‌متر، کمر کش و زیپ‌دار.",
+                specs: { fabric: "مازراتی اعلا", length: "۱۰۵ سانتی‌متر", season: "بهار و تابستان" },
+                img: ""
+            },
+            {
+                id: 3,
+                title: "ست شومیز و شلوار لنین",
+                category: "ست",
+                price: 790000,
+                oldPrice: 920000,
+                desc: "پارچه لنین نچرال خنک و سبک، بسیار راحت و شیک برای استفاده روزمره و بهاره.",
+                specs: { fabric: "لنین نچرال", length: "شومیز ۷۵ / شلوار ۱۰۰", season: "بهار و تابستان" },
+                img: ""
+            },
+            {
+                id: 4,
+                title: "مانتو عبایی مزونی",
+                category: "مانتو",
+                price: 850000,
+                oldPrice: 980000,
+                desc: "جنس کرپ حریر الیزه ریزش‌دار، خرج‌کار گیپور، فری سایز (مناسب ۳۶ تا ۴۸).",
+                specs: { fabric: "کرپ حریر الیزه", length: "۱۳۵ سانتی‌متر", season: "چهارفصل" },
+                img: ""
+            },
+            {
+                id: 5,
+                title: "شومیز مانتویی لینن",
+                category: "ست",
+                price: 490000,
+                oldPrice: 590000,
+                desc: "تنخور آزاد و اسپرت، دکمه‌خور، رنگ‌بندی کامل و شاد.",
+                specs: { fabric: "لینن شسته شده", length: "۷۸ سانتی‌متر", season: "تابستان" },
+                img: ""
+            },
+            {
+                id: 6,
+                title: "شلوار مام استایل پارچه‌ای",
+                category: "شلوار",
+                price: 420000,
+                oldPrice: 500000,
+                desc: "پارچه بنگال کشی باکیفیت، فرم‌دهی عالی، قد ۹۵ سانتی‌متر.",
+                specs: { fabric: "بنگال کشی", length: "۹۵ سانتی‌متر", season: "چهارفصل" },
+                img: ""
+            }
         ];
 
-        // ذخیره نظرات هر کالا به صورت جداگانه در حافظه مرورگر
-        let productReviews = { 1: [], 2: [], 3: [], 4: [] };
+        // نظرات پیش‌فرض و اختصاصی برای هر کالا
+        let productReviews = {
+            1: [{ name: "مینا رضایی (ساوه)", stars: "⭐⭐⭐⭐⭐", text: "کیفیت دوخت و ایستایی این مانتو کتی واقعاً عالیه، دقیقاً مثل ژورنال بود." }],
+            2: [{ name: "الهام عباسی", stars: "⭐⭐⭐⭐⭐", text: "قد شلوار خیلی خوبه و اصلا چروک نمیشه." }],
+            3: [], 4: [], 5: [], 6: []
+        };
+
+        const shopPhone = "989120000000"; 
         let cart = [];
+        let wishlist = [];
         let currentProduct = null;
-        const shopPhone = "989120000000";
 
         function renderProducts(list, containerId) {
             const container = document.getElementById(containerId);
             container.innerHTML = "";
+            if (list.length === 0) {
+                container.innerHTML = "<p style='text-align:center; grid-column: 1/-1; color:#747d8c;'>محصولی یافت نشد.</p>";
+                return;
+            }
             list.forEach(p => {
+                const isLiked = wishlist.includes(p.id) ? "❤️" : "🤍";
+                const imgHtml = p.img ? `<img src="${p.img}" class="product-img">` : `<div class="product-img">محل عکس ${p.title}</div>`;
                 container.innerHTML += `
                     <div class="product-card" onclick="openProductDetail(${p.id})">
                         <span class="cat-tag">${p.category}</span>
-                        <div class="product-img">عکس ${p.title}</div>
+                        <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(${p.id})">${isLiked}</button>
+                        ${imgHtml}
                         <div class="product-info">
                             <div class="product-title">${p.title}</div>
-                            <div class="product-desc">${p.desc}</div>
-                            <div class="product-price">${p.price.toLocaleString()} تومان</div>
-                            <button class="btn-detail">مشاهده جزئیات و نظرات</button>
+                            <div class="product-desc">${p.desc.substring(0, 60)}...</div>
+                            <div class="price-box">
+                                <span class="product-price">${p.price.toLocaleString()} تومان</span>
+                                <span class="old-price">${p.oldPrice.toLocaleString()}</span>
+                            </div>
+                            <button class="btn-detail">مشاهده جزئیات و خرید</button>
                         </div>
                     </div>
                 `;
             });
         }
 
-        // باز کردن صفحه جزئیات کالا
         function openProductDetail(id) {
             currentProduct = products.find(p => p.id === id);
+            document.getElementById('detail-category').innerText = currentProduct.category;
             document.getElementById('detail-title').innerText = currentProduct.title;
             document.getElementById('detail-desc').innerText = currentProduct.desc;
             document.getElementById('detail-price').innerText = currentProduct.price.toLocaleString() + " تومان";
-            document.getElementById('detail-img').innerText = "عکس باکیفیت " + currentProduct.title;
+            document.getElementById('detail-old-price').innerText = currentProduct.oldPrice.toLocaleString() + " تومان";
             
+            document.getElementById('detail-img').innerHTML = currentProduct.img 
+                ? `<img src="${currentProduct.img}">` 
+                : `محل عکس باکیفیت ${currentProduct.title}`;
+
+            document.getElementById('detail-specs').innerHTML = `
+                <p><strong>🧵 جنس پارچه:</strong> ${currentProduct.specs.fabric}</p>
+                <p><strong>📏 قد کار:</strong> ${currentProduct.specs.length}</p>
+                <p><strong>🌤️ مناسب فصل:</strong> ${currentProduct.specs.season}</p>
+                <p><strong>🏷️ تولیدکننده:</strong> تولیدی پوشاک بیستون (ساوه)</p>
+            `;
+
             renderReviewsForCurrentProduct();
             switchPage('product-detail');
         }
@@ -257,13 +550,14 @@
             const container = document.getElementById('product-reviews-list');
             const reviews = productReviews[currentProduct.id] || [];
             if (reviews.length === 0) {
-                container.innerHTML = '<p style="color: #747d8c;">هنوز نظری برای این کالا ثبت نشده است.</p>';
+                container.innerHTML = '<p style="color: #747d8c;">هنوز نظری برای این کالا ثبت نشده است. اولین نفر باشید!</p>';
                 return;
             }
             container.innerHTML = "";
             reviews.forEach(r => {
                 container.innerHTML += `
                     <div class="review-item">
+                        <div class="stars">${r.stars}</div>
                         <strong>${r.name}</strong>
                         <p style="font-size: 0.9rem; color: #57606f; margin-top: 5px;">${r.text}</p>
                     </div>
@@ -273,40 +567,65 @@
 
         function submitProductReview() {
             const name = document.getElementById('reviewer-name').value;
+            const stars = document.getElementById('reviewer-stars').value;
             const text = document.getElementById('reviewer-text').value;
             if(!name || !text) { alert("لطفا نام و متن نظر را وارد کنید."); return; }
 
-            productReviews[currentProduct.id].push({ name, text });
+            if(!productReviews[currentProduct.id]) productReviews[currentProduct.id] = [];
+            productReviews[currentProduct.id].push({ name, stars, text });
+            
             renderReviewsForCurrentProduct();
             document.getElementById('reviewer-name').value = "";
             document.getElementById('reviewer-text').value = "";
-            alert("✅ نظر شما ثبت شد!");
+            alert("✅ نظر شما با موفقیت برای این محصول ثبت شد!");
+        }
+
+        function toggleWishlist(id) {
+            if (wishlist.includes(id)) {
+                wishlist = wishlist.filter(item => item !== id);
+            } else {
+                wishlist.push(id);
+                alert("❤️ به لیست علاقه‌مندی‌ها اضافه شد!");
+            }
+            renderProducts(products.slice(0, 3), 'featured-products');
+            renderProducts(products, 'all-products');
+        }
+
+        function filterWishlist(btn) {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderProducts(products.filter(p => wishlist.includes(p.id)), 'all-products');
         }
 
         function addToCartFromDetail() {
             const size = document.getElementById('selected-size').value;
-            cart.push({ ...currentProduct, size, cartId: Date.now() });
+            const color = document.getElementById('selected-color').value;
+            cart.push({ ...currentProduct, size, color, cartId: Date.now() });
             updateCartUI();
-            alert("✅ محصول با سایز " + size + " به سبد خرید اضافه شد!");
+            alert(`✅ "${currentProduct.title}" (سایز ${size} - رنگ ${color}) به سبد خرید اضافه شد!`);
         }
 
         function updateCartUI() {
             document.getElementById('cart-count').innerText = cart.length;
             const container = document.getElementById('cart-items-container');
             const totalEl = document.getElementById('cart-total');
-            if (cart.length === 0) { container.innerHTML = '<p style="color: #747d8c; text-align: center;">سبد خرید خالی است.</p>'; totalEl.innerText = ""; return; }
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color: #747d8c; text-align: center;">سبد خرید شما خالی است.</p>';
+                totalEl.innerText = "";
+                return;
+            }
             let total = 0;
             container.innerHTML = "";
             cart.forEach(item => {
                 total += item.price;
                 container.innerHTML += `
                     <div class="cart-item">
-                        <div><strong>${item.title}</strong><br><small>سایز: ${item.size}</small></div>
+                        <div><strong>${item.title}</strong><br><small style="color:#57606f;">سایز: ${item.size} | رنگ: ${item.color}</small></div>
                         <div><span>${item.price.toLocaleString()} ت</span> <button class="remove-item" onclick="removeFromCart(${item.cartId})">حذف</button></div>
                     </div>
                 `;
             });
-            totalEl.innerText = "مبلغ کل: " + total.toLocaleString() + " تومان";
+            totalEl.innerText = "مبلغ کل قابل پرداخت: " + total.toLocaleString() + " تومان";
         }
 
         function removeFromCart(cartId) { cart = cart.filter(i => i.cartId !== cartId); updateCartUI(); }
@@ -331,20 +650,36 @@
 
         function searchProducts() {
             const q = document.getElementById('search-box').value.toLowerCase();
-            renderProducts(products.filter(p => p.title.toLowerCase().includes(q)), 'all-products');
+            renderProducts(products.filter(p => p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)), 'all-products');
         }
 
-        function sendWhatsAppOrder() {
-            if (cart.length === 0) { alert("سبد خرید خالی است!"); return; }
-            let msg = `سفارش جدید سایت بیستون:\n`;
+        function toggleFaq(btn) { btn.parentElement.classList.toggle('active'); }
+
+        function sendOrderWhatsApp() {
+            if (cart.length === 0) { alert("سبد خرید شما خالی است!"); return; }
+            const name = document.getElementById('customer-name').value || "مشتری سایت";
+            const address = document.getElementById('customer-address').value || "تعیین نشده";
+            let message = `سلام، سفارش جدید از سایت تولیدی پوشاک بیستون:\n\n👤 نام: ${name}\n📍 آدرس: ${address}\n------------------\n`;
             let total = 0;
             cart.forEach((item, i) => {
                 total += item.price;
-                msg += `${i+1}. ${item.title} (سایز: ${item.size}) - ${item.price.toLocaleString()} تومان\n`;
+                message += `${i + 1}. ${item.title} (سایز: ${item.size} - رنگ: ${item.color}) - ${item.price.toLocaleString()} تومان\n`;
             });
-            msg += `جمع کل: ${total.toLocaleString()} تومان`;
-            window.open(`https://wa.me/${shopPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+            message += `------------------\n💰 جمع کل: ${total.toLocaleString()} تومان`;
+            window.open(`https://wa.me/${shopPhone}?text=${encodeURIComponent(message)}`, '_blank');
         }
+
+        // تایمر معکوس حراج
+        let time = 14 * 3600;
+        setInterval(() => {
+            let h = Math.floor(time / 3600);
+            let m = Math.floor((time % 3600) / 60);
+            let s = time % 60;
+            document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+            document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
+            document.getElementById('seconds').innerText = s < 10 ? '0' + s : s;
+            if (time > 0) time--;
+        }, 1000);
 
         renderProducts(products.slice(0, 3), 'featured-products');
         renderProducts(products, 'all-products');
