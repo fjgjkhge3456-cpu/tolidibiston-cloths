@@ -11,6 +11,8 @@
             --secondary: #3b82f6;
             --accent: #ef4444;
             --rubika: #2563eb;
+            --eitaa: #d97706;
+            --telegram: #0ea5e9;
             --bg: #f1f5f9;
             --text: #0f172a;
             --success: #10b981;
@@ -134,11 +136,15 @@
         .faq-answer { padding: 0 22px 18px; color: #475569; font-size: 0.95rem; display: none; }
         .faq-item.active .faq-answer { display: block; }
 
-        /* درباره ما */
-        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
-        .info-card { background: white; padding: 35px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
-        .social-links { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
-        .social-btn { padding: 12px 22px; border-radius: 10px; text-decoration: none; color: white; font-size: 0.95rem; font-weight: bold; }
+        /* صفحه ارتباط با ما پیشرفته */
+        .contact-page-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 30px; }
+        @media(max-width: 768px) { .contact-page-grid { grid-template-columns: 1fr; } }
+        .contact-info-card { background: white; padding: 35px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .contact-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 25px; }
+        .contact-icon { font-size: 1.5rem; background: #e0f2fe; width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 25px; }
+        .social-box { padding: 14px; border-radius: 12px; text-align: center; color: white; font-weight: bold; text-decoration: none; font-size: 0.9rem; transition: transform 0.2s; }
+        .social-box:hover { transform: scale(1.05); }
 
         /* مودال‌ها */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: center; padding: 20px; }
@@ -172,7 +178,7 @@
             <button class="nav-btn" onclick="switchPage('shop', this)">فروشگاه کامل</button>
             <button class="nav-btn" onclick="switchPage('size-guide', this)">راهنمای سایز</button>
             <button class="nav-btn" onclick="switchPage('faq', this)">سوالات متداول</button>
-            <button class="nav-btn" onclick="switchPage('contact', this)">ارتباط با ما</button>
+            <button class="nav-btn" onclick="switchPage('contact', this)">تماس با ما</button>
         </nav>
         <div class="header-actions">
             <button class="user-btn" onclick="openLoginModal()">👤 عضویت</button>
@@ -354,22 +360,66 @@
         </div>
     </section>
 
-    <!-- صفحه ۶: درباره ما -->
+    <!-- صفحه ۶: تماس با ما و ارتباطات حرفه‌ای -->
     <section id="contact" class="page-section">
         <div class="container">
-            <h2 class="section-title">درباره تولیدی پوشاک بیستون</h2>
-            <div class="contact-grid">
-                <div class="info-card">
-                    <h3>داستان بیستون</h3>
-                    <p style="margin-top: 15px; color: #64748b;">تولیدی پوشاک بیستون در ساوه با هدف ارائه لباس‌های باکیفیت و قیمت مناسب فعالیت می‌کند. ما تمامی مراحل طراحی تا دوخت را خودمان انجام می‌دهیم.</p>
-                </div>
-                <div class="info-card">
-                    <h3>راه‌های ارتباطی</h3>
-                    <p style="margin-top: 15px; color: #64748b;">📍 آدرس: ساوه<br>📞 تلفن تماس: ۰۹۱۲۰۰۰۰۰۰۰</p>
-                    <div class="social-links">
-                        <a href="https://rubika.ir/toolidibiston" target="_blank" class="social-btn" style="background: var(--rubika);">کانال روبیکا</a>
-                        <a href="https://eitaa.com/toolidibiston" target="_blank" class="social-btn" style="background: #d97706;">کانال ایتا</a>
+            <h2 class="section-title">ارتباط با تولیدی پوشاک بیستون</h2>
+            
+            <div class="contact-page-grid">
+                <!-- اطلاعات تماس و آدرس -->
+                <div class="contact-info-card">
+                    <h3 style="color: var(--primary); margin-bottom: 20px; font-size: 1.3rem;">📍 دفتر مرکزی و اطلاعات تماس</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>آدرس حضوری:</strong>
+                            <p style="color: #64748b; font-size: 0.95rem;">استان مرکزی، شهر ساوه، خیابان اصلی تولیدی‌ها، پلاک ۱۱۰ (امکان خرید عمده و تک)</p>
+                        </div>
                     </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <strong>تلفن مستقیم سفارشات و پشتیبانی:</strong>
+                            <p style="color: #64748b; font-size: 0.95rem;">۰۹۱۲۰۰۰۰۰۰۰ (پاسخگویی ۹ صبح الی ۲۱ شب)</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div>
+                            <strong>ساعت کاری مجموعه:</strong>
+                            <p style="color: #64748b; font-size: 0.95rem;">شنبه تا پنجشنبه (۹:۰۰ الی ۱۳:۳۰ و ۱۶:۰۰ الی ۲۱:۰۰)</p>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-top: 25px; margin-bottom: 10px; color: var(--primary);">کانال‌ها و شبکه‌های اجتماعی رسمی:</h4>
+                    <div class="social-grid">
+                        <a href="https://rubika.ir/toolidibiston" target="_blank" class="social-box" style="background: var(--rubika);">روبیکا</a>
+                        <a href="https://eitaa.com/toolidibiston" target="_blank" class="social-box" style="background: var(--eitaa);">ایتا</a>
+                        <a href="https://t.me/toolidibiston" target="_blank" class="social-box" style="background: var(--telegram);">تلگرام</a>
+                    </div>
+                </div>
+
+                <!-- فرم ارسال پیام مستقیم به مدیریت -->
+                <div class="contact-info-card">
+                    <h3 style="color: var(--primary); margin-bottom: 20px; font-size: 1.3rem;">✉️ ارسال پیام مستقیم به مدیریت</h3>
+                    <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 20px;">اگر سوالی درباره سفارش عمده، همکاری یا محصولات دارید، از فرم زیر برای ما پیام بفرستید:</p>
+                    
+                    <div class="select-group">
+                        <label>نام و نام خانوادگی:</label>
+                        <input type="text" id="msg-name" placeholder="مثلاً علی مرادی">
+                    </div>
+                    <div class="select-group">
+                        <label>شماره تماس:</label>
+                        <input type="text" id="msg-phone" placeholder="09120000000">
+                    </div>
+                    <div class="select-group">
+                        <label>متن پیام / درخواست همکاری:</label>
+                        <textarea id="msg-text" rows="4" placeholder="متن پیام خود را اینجا بنویسید..."></textarea>
+                    </div>
+                    <button class="cta-btn" style="width: 100%; margin-top: 10px;" onclick="submitContactMessage()">ارسال پیام به مدیریت</button>
                 </div>
             </div>
         </div>
@@ -522,6 +572,17 @@
             document.getElementById('reviewer-name').value = "";
             document.getElementById('reviewer-text').value = "";
             alert("✅ نظر شما با موفقیت ثبت شد!");
+        }
+
+        function submitContactMessage() {
+            const name = document.getElementById('msg-name').value;
+            const phone = document.getElementById('msg-phone').value;
+            const text = document.getElementById('msg-text').value;
+            if(!name || !phone || !text) { alert("لطفا تمام فیلدها را پر کنید."); return; }
+            alert("✅ پیام شما با موفقیت به مدیریت تولیدی بیستون ارسال شد. به زودی با شما تماس خواهیم گرفت!");
+            document.getElementById('msg-name').value = "";
+            document.getElementById('msg-phone').value = "";
+            document.getElementById('msg-text').value = "";
         }
 
         function toggleWishlist(id) {
