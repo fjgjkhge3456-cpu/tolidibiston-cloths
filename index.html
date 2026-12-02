@@ -131,12 +131,7 @@
         /* محصولات مرتبط */
         .related-section { margin-top: 50px; }
 
-        /* راهنمای سایز و FAQ */
-        .size-table-wrapper { background: white; padding: 40px; border-radius: 25px; box-shadow: 0 15px 40px rgba(0,0,0,0.05); overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; text-align: center; margin-top: 20px; }
-        th, td { padding: 18px; border-bottom: 1px solid #f1f5f9; font-size: 1rem; }
-        th { background: var(--primary); color: white; font-weight: 800; }
-
+        /* سوالات متداول */
         .faq-container { max-width: 900px; margin: 0 auto; }
         .faq-item { background: white; margin-bottom: 18px; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.03); border: 1px solid #f1f5f9; }
         .faq-question { padding: 20px 25px; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: white; border: none; width: 100%; text-align: right; font-size: 1.1rem; color: var(--primary); }
@@ -184,7 +179,6 @@
         <nav>
             <button class="nav-btn active" onclick="switchPage('home', this)">صفحه اصلی</button>
             <button class="nav-btn" onclick="switchPage('shop', this)">فروشگاه کامل</button>
-            <button class="nav-btn" onclick="switchPage('size-guide', this)">راهنمای سایز</button>
             <button class="nav-btn" onclick="switchPage('faq', this)">سوالات متداول</button>
             <button class="nav-btn" onclick="switchPage('contact', this)">تماس با ما</button>
         </nav>
@@ -311,7 +305,6 @@
 
                     <div style="display: flex; gap: 15px; margin-top: 30px;">
                         <button class="cta-btn" style="flex: 3; padding: 15px; font-size: 1.05rem;" onclick="addToCartFromDetail()">🛒 افزودن به سبد خرید</button>
-                        <button class="cat-btn" style="flex: 1; font-weight: bold; font-size: 0.95rem;" onclick="switchPage('size-guide')">📏 جدول سایز</button>
                     </div>
                 </div>
             </div>
@@ -342,25 +335,7 @@
         </div>
     </section>
 
-    <!-- صفحه ۴: راهنمای سایز -->
-    <section id="size-guide" class="page-section">
-        <div class="container">
-            <h2 class="section-title">راهنمای انتخاب سایز استاندارد</h2>
-            <div class="size-table-wrapper">
-                <table>
-                    <thead><tr><th>سایز</th><th>دور سینه (cm)</th><th>دور کمر (cm)</th><th>دور باسن (cm)</th></tr></thead>
-                    <tbody>
-                        <tr><td><strong>۳۸ (M)</strong></td><td>۹۲ - ۹۶</td><td>۷۴ - ۷۸</td><td>۹۸ - ۱۰۲</td></tr>
-                        <tr><td><strong>۴۰ (L)</strong></td><td>۹۶ - ۱۰۰</td><td>۷۸ - ۸۲</td><td>۱۰۲ - ۱۰۶</td></tr>
-                        <tr><td><strong>۴۲ (XL)</strong></td><td>۱۰۰ - ۱۰۴</td><td>۸۲ - ۸۶</td><td>۱۰۶ - ۱۱۰</td></tr>
-                        <tr><td><strong>۴۴ (2XL)</strong></td><td>۱۰۴ - ۱۰۸</td><td>۸۶ - ۹۰</td><td>۱۱۰ - ۱۱۴</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <!-- صفحه ۵: سوالات متداول گسترده -->
+    <!-- صفحه ۴: سوالات متداول گسترده -->
     <section id="faq" class="page-section">
         <div class="container">
             <h2 class="section-title">سوالات متداول مشتریان و همکاران</h2>
@@ -374,7 +349,7 @@
         </div>
     </section>
 
-    <!-- صفحه ۶: تماس با ما و ارتباطات VIP -->
+    <!-- صفحه ۵: تماس با ما و ارتباطات VIP با شماره جدید -->
     <section id="contact" class="page-section">
         <div class="container">
             <h2 class="section-title">ارتباط با تولیدی پوشاک بیستون</h2>
@@ -396,7 +371,7 @@
                         <div class="contact-icon">📞</div>
                         <div>
                             <strong>تلفن مستقیم سفارشات و پشتیبانی:</strong>
-                            <p style="color: #64748b; font-size: 1rem; margin-top: 4px;">۰۹۱۲۰۰۰۰۰۰۰ (پاسخگویی ۹ صبح الی ۲۱ شب)</p>
+                            <p style="color: #64748b; font-size: 1rem; margin-top: 4px;">09193552714 (پاسخگویی ۹ صبح الی ۲۱ شب)</p>
                         </div>
                     </div>
 
@@ -410,7 +385,7 @@
 
                     <h4 style="margin-top: 30px; margin-bottom: 12px; color: var(--primary); font-size: 1.1rem;">شبکه‌های اجتماعی رسمی:</h4>
                     <div class="social-grid">
-                        <a href="https://rubika.ir/toolidibiston" target="_blank" class="social-box" style="background: var(--rubika);">روبیکا</a>
+                        <a href="https://rubika.ir/09193552714" target="_blank" class="social-box" style="background: var(--rubika);">روبیکا</a>
                         <a href="https://eitaa.com/toolidibiston" target="_blank" class="social-box" style="background: var(--eitaa);">ایتا</a>
                         <a href="https://t.me/toolidibiston" target="_blank" class="social-box" style="background: var(--secondary);">تلگرام</a>
                     </div>
@@ -427,7 +402,7 @@
                     </div>
                     <div class="select-group">
                         <label>شماره تماس:</label>
-                        <input type="text" id="msg-phone" placeholder="09120000000">
+                        <input type="text" id="msg-phone" placeholder="09193552714">
                     </div>
                     <div class="select-group">
                         <label>متن پیام / درخواست همکاری:</label>
@@ -457,7 +432,7 @@
             <div class="select-group"><label>آدرس کامل پستی:</label><input type="text" id="customer-address" placeholder="ساوه، خیابان..."></div>
 
             <button class="cta-btn" style="width: 100%; background: var(--rubika); padding: 15px; margin-top: 10px;" onclick="sendOrderRubika()">
-                📤 ارسال نهایی سفارش به روبیکا / ایتا
+                📤 ارسال نهایی سفارش به روبیکا (09193552714)
             </button>
         </div>
     </div>
@@ -467,18 +442,18 @@
         <div class="modal-content">
             <button class="close-modal" onclick="closeModal('login-modal')">✕</button>
             <h3 style="margin-bottom: 20px; color: var(--primary); font-size: 1.4rem;">👤 عضویت / ورود به حساب</h3>
-            <div class="select-group"><label>شماره موبایل:</label><input type="text" id="user-phone" placeholder="09120000000"></div>
+            <div class="select-group"><label>شماره موبایل:</label><input type="text" id="user-phone" placeholder="09193552714"></div>
             <button class="cta-btn" style="width: 100%; margin-top: 15px; padding: 14px;" onclick="alert('ورود با موفقیت انجام شد!'); closeModal('login-modal');">تایید و ورود</button>
         </div>
     </div>
 
-    <!-- دکمه شناور روبیکا -->
-    <a href="https://rubika.ir/toolidibiston" target="_blank" class="floating-rubika">
+    <!-- دکمه شناور روبیکا با شماره جدید -->
+    <a href="https://rubika.ir/09193552714" target="_blank" class="floating-rubika">
         💬 پشتیبانی آنلاین روبیکا
     </a>
 
     <footer>
-        <p>© تمامی حقوق متعلق به تولیدی پوشاک بیستون (ساوه) می‌باشد.</p>
+        <p>© تمامی حقوق متعلق به تولیدی پوشاک بیستون (ساوه) می‌باشد | تلفن پشتیبانی: 09193552714</p>
         <div class="footer-newsletter">
             <input type="text" placeholder="شماره موبایل جهت دریافت بن تخفیف ویژه...">
             <button class="cat-btn" style="background:var(--accent); color:white; padding: 0 25px;" onclick="alert('شماره شما با موفقیت ثبت شد!')">ثبت نام</button>
@@ -509,7 +484,7 @@
         let currentProduct = null;
         let selectedColorName = "مشکی";
         let discountMultiplier = 1;
-        const shopUsername = "toolidibiston";
+        const rubikaNumber = "09193552714";
 
         function renderProducts(list, containerId) {
             const container = document.getElementById(containerId);
@@ -709,7 +684,7 @@
             let finalTotal = total * discountMultiplier;
             msg += `------------------\n💰 جمع کل فاکتور: ${finalTotal.toLocaleString()} تومان`;
             
-            window.open(`https://rubika.ir/${shopUsername}?text=${encodeURIComponent(msg)}`, '_blank');
+            window.open(`https://rubika.ir/${rubikaNumber}?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
         // تایمر حراج
